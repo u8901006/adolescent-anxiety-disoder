@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>青少年焦慮症文獻日報 &middot; 2026年12月23日</title>
+<meta name="description" content="2026年12月23日 青少年焦慮症文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .utility-reason { font-size: 12px !important; margin-top: 8px; }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧒</div>
+    <div class="header-text">
+      <h1>青少年焦慮症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月23日（週三）</span>
+        <span class="badge badge-count">📊 18 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日研究重點聚焦於低強度CBT的實際有效性、數位介入的可行性，以及焦慮症在不同人群（包括慢性醫學狀態、神經多樣性青少年）中的併發性與治療挑戰。研究同時探討了認知機制、實踐障礙以及跨文化驗證的需求。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">💡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Contextual adaptation of low-intensity CBT for youth anxiety: real-world effectiveness in Finnish school welfare services.</h3>
+          <p class="journal-source">European child &amp; adolescent psychiatry &middot; Contextual adaptation of low-intensity CBT for youth anxiety: real-world effectiveness in Finnish school welfare services.</p>
+          <p>在芬蘭國家訓練體系中，低強度CBT（ALI）與傳統Cool Kids（CK）方案的實際效果相近，但ALI每位青少年平均僅需5.35節課，約為CK的40%，顯示在資源受限的公共衛生系統中進行情境調適是一種可行的策略。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">就診芬蘭學校福利服務的436例接受ALI及151例接受CK的青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">nationally adapted low-intensity cognitive behavioural therapy (ALI)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">established Cool Kids (CK) programme</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">pre-post Generalized Anxiety Disorder-7 (GAD-7) 症狀變化比較，調整後無顯著差異</span></div>
+            </div>
+          <p class="utility-reason">💡 證實在常規公共衛生系統中，低強度CBT可在節省約40%治療時數的同時實現類似的症狀減效，對資源有限的社區精神衛生服務極具實踐意義。</p>
+          <div class="card-footer">
+            <span class="tag">CBT</span><span class="tag">低強度介入</span><span class="tag">實踐科學</span><span class="tag">校內介入</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43190756/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧪</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Internet-Based Cognitive Behavioral Therapy for Adolescents With Chronic Medical Conditions and Symptoms of Depression and Anxiety: A Multicenter Randomized Clinical Trial.</h3>
+          <p class="journal-source">Journal of the American Academy of Child and Adolescent Psychiatry &middot; Internet-Based Cognitive Behavioral Therapy for Adolescents With Chronic Medical Conditions and Symptoms of Depression and Anxiety: A Multicenter Randomized Clinical Trial.</p>
+          <p>對於併有慢性身體疾病的青少年，網路CBT（iCBT）在12週後未達顯著優於增強的常規照護（TAU+），顯示在常規醫療照護環境中,iCBT僅有小概率被承認為具成本效益，其臨床效益需在實務情境中謹慎解讀。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">12-21歲患有1型糖尿病、特發性關節炎或囊纖維化，並伴有憂鬱與焦慮症狀的青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">internet-based CBT (iCBT) plus treatment-as-usual</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">enhanced treatment-as-usual (TAU+)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">12週後聯合憂鬱與焦慮症嚴重度（PHQ-ADS）變化比較，無顯著差異</span></div>
+            </div>
+          <p class="utility-reason">💡 證實了在常規醫療環境中實施iCBT的困難，提供了重要的負向證據，有助於避免在資源有限的情況下過度宣傳數位介入的效果。</p>
+          <div class="card-footer">
+            <span class="tag">數位介入</span><span class="tag">iCBT</span><span class="tag">慢性醫學狀態</span><span class="tag">RCT</span><span class="tag">成本效益</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223249/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">💫</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Brief self-compassion writing reduces adolescent anxiety with gender-specific effects: A randomized controlled trial.</h3>
+          <p class="journal-source">Journal of affective disorders &middot; Brief self-compassion writing reduces adolescent anxiety with gender-specific effects: A randomized controlled trial.</p>
+          <p>短期自我慈悲寫作干預顯著降低青少年狀態焦慮，且僅在女生群組中透過提升狀態自我慈悲實現顯著中介效應，提供了性別差異化的預防與介入指引。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">10-16歲接受隨機分配的722名青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">brief self-compassion writing intervention</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">active control writing task</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">狀態焦慮減少，僅在女性組別顯著，透過情感詞彙與常人性中介</span></div>
+            </div>
+          <p class="utility-reason">💡 提供了低成本、易於實施的心理介入方案，且證實了性別調節效應，有助於精準精神醫學的實踐發展。</p>
+          <div class="card-footer">
+            <span class="tag">CBT</span><span class="tag">正念</span><span class="tag">自我慈悲</span><span class="tag">性別差異</span><span class="tag">隨機對照試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43218025/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Self-relevance influences the expression of interpretation bias and dlPFC activation in high-anxiety adolescents: An fNIRS study.</h3>
+          <p class="journal-source">Developmental cognitive neuroscience &middot; Self-relevance influences the expression of interpretation bias and dlPFC activation in high-anxiety adolescents: An fNIRS study.</p>
+          <p>高焦慮青少年在自我相關條件下對模糊情境的負面解讀更為顯著，其左下顳前額葉 cortex 激活程度顯著高於低焦慮群組，揭示了自我相關處理在青少年焦慮解讀偏差中的神經基底。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">12-14歲根據SCARED分類為高低焦慮組的65名青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（觀察性研究）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">低焦慮組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">解讀偏差及左下顳前額葉激活差異</span></div>
+            </div>
+          <p class="utility-reason">💡 透過腦影像揭示了焦慮青少年負面解讀的神經機制，為未來以自我為中心介入設計提供了理論支撐。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像</span><span class="tag">fNIRS</span><span class="tag">解讀偏差</span><span class="tag">自我相關</span><span class="tag">認知神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211297/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🧘</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Digital Meditation Training for Stress Reduction with Parent-Child Dyads: Protocol for a Four-Arm Randomized Controlled Trial.</h3>
+          <p class="journal-source">Biopsychosocial science and medicine &middot; Digital Meditation Training for Stress Reduction with Parent-Child Dyads: Protocol for a Four-Arm Randomized Controlled Trial.</p>
+          <p>本研究將測試商業數位正念平台在親子共練、家長獨練、孩子獨練與對照組中的心理健康效果，預計將證實親子共練在降低壓力與改善情緒調節方面的優勢。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text"> parent-child dyads (parents and children aged 13-17)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">digital mindfulness platform</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">waitlist control condition</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">情緒調節、 perceived stress, depressive symptoms and generalized anxiety at 8-week trial</span></div>
+            </div>
+          <p class="utility-reason">💡 作為首個四臂隨機對照試驗協議，專注於親子數位正念介入，具潛力解決家庭整體心理健康危機，臨床實施前景廣闊。</p>
+          <div class="card-footer">
+            <span class="tag">數位介入</span><span class="tag">正念</span><span class="tag">親子 dyad</span><span class="tag">RTC</span><span class="tag">壓力降低</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43222473/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🔄</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Bidirectional associations between perceived social support and stressor reactivity derived from depression and anxiety in youth.</h3>
+          <p class="journal-source">Journal of affective disorders &middot; Bidirectional associations between perceived social support and stressor reactivity derived from depression and anxiety in youth.</p>
+          <p>研究證實了 perceived social support 與 stressor reactivity 之間存在雙向關係，且主要透過穩定的個體間差異而非短期變化運作，強調了持久人際環境在青少年壓力韌性中的關鍵作用。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2633例逆境暴露青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（觀察性縱向研究）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text"> perceived social support 與 stressor reactivity 雙向關係</span></div>
+            </div>
+          <p class="utility-reason">💡 提供了對青少年心理韌性影響因子的深入理解，指引了在家庭與學校層面加強社會支持干預的方向。</p>
+          <div class="card-footer">
+            <span class="tag">社會支持</span><span class="tag">壓力反應</span><span class="tag">縱向研究</span><span class="tag">韌性</span><span class="tag">心理社會因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223492/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🌍</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Assessing Adolescent Well-Being Across 37 Countries: Measurement Invariance, Precision, and External Validity of the WHO-5.</h3>
+          <p class="journal-source">Journal of personality assessment &middot; Assessing Adolescent Well-Being Across 37 Countries: Measurement Invariance, Precision, and External Validity of the WHO-5.</p>
+          <p>WHO-5 在 37 個國家的 110,882 名青少年中展現了良好的量度不變性與信度，其分數與家庭、友 support 及心理健康變項呈顯著相關，作為跨國比較青少年幸福感的可靠工具。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">110,882 青少年來自37個國家</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無（量度驗證研究）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">各國家間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">WHO-5 量度屬性、信度與外部效度</span></div>
+            </div>
+          <p class="utility-reason">💡 提供了一個經過跨國驗證、具備高度信度與效度的青少年幸福感量表，對流行病學研究與跨文化比較具有里程意義。</p>
+          <div class="card-footer">
+            <span class="tag">測量工具</span><span class="tag">WHO-5</span><span class="tag">跨國研究</span><span class="tag">量度不變性</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43221934/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Mirtazapine as an Adjunct Therapy to a Paediatric ARFID patient.</h3>
+          <p class="journal-source">Irish medical journal</p>
+          <p>Mirtazapine 作為輔助治療，可促進 17 歲ARFID 病患的體重恢復，改善食慾、睡眠、焦慮與照顧者負擔，但證據有限，改善不能歸因於藥物單一效果。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">ARFID</span><span class="tag">輔助治療</span><span class="tag">焦慮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43226268/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Anxiety-Related Complaints in Adolescents With Atopic Dermatitis During the COVID-19 Pandemic: A Descriptive Cross-Sectional Report.</h3>
+          <p class="journal-source">Cureus</p>
+          <p>COVID-19 大流行期間，患有特應性皮膚炎青少年中，65% 顯示高焦慮症狀，20% 符合憂鬱門檻，但樣本量小、廣義區間寬大，僅具探索性質。</p>
+          <div class="card-footer">
+            <span class="tag">廣泛性焦慮</span><span class="tag">特應性皮膚炎</span><span class="tag">COVID-19</span><span class="tag">篩檢</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225833/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📋</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Validation of the French child and adolescent trauma screen-2 (CATS-2) for the assessment of PTSD and complex PTSD in adolescents.</h3>
+          <p class="journal-source">European journal of psychotraumatology</p>
+          <p>CATS-2 法文版在創傷後應應應譜與複雜創傷後應譜方面展現良好的內部一致性與建構效度，四因子模型為優佳解，支援法語語境下青少年創傷評估的工具化。</p>
+          <div class="card-footer">
+            <span class="tag">創傷</span><span class="tag">PTSD</span><span class="tag">複雜PTSD</span><span class="tag">量度工具</span><span class="tag">法文驗證</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225046/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏃</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Physical Exercise, Smartphone Dependence, and Negative Emotions in Chinese Adolescents: A Dual-Systems Perspective on Self-Control.</h3>
+          <p class="journal-source">Psychology research and behavior management</p>
+          <p>體育活動負向相關負面情緒，其機制經過自我控制與智慧手機依賴中介，並證實了逆向鏈模型最佳擬合，提供了預防青少年負面情緒的生物行為模型。</p>
+          <div class="card-footer">
+            <span class="tag">體育活動</span><span class="tag">智慧手機依賴</span><span class="tag">自我控制</span><span class="tag">負面情緒</span><span class="tag">結構方程模型</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219456/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📱</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Sex differences in risk factors for smartphone overdependence among Korean adolescents.</h3>
+          <p class="journal-source">Osong public health and research perspectives</p>
+          <p>女生智慧手機過度使用 prevalence 高（32.3% vs 24.0%），且其風險因子與男生部分不同，經 FDR 調整後，顯著差異僅保留在高中二、三年級與勤洗手習慣。</p>
+          <div class="card-footer">
+            <span class="tag">智慧手機過度使用</span><span class="tag">性別差異</span><span class="tag">風險因子</span><span class="tag">青少年</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219334/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍👩‍👧</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Toward greater precision in identifying the psychological sequelae of adolescent distress responses to conflict with parents.</h3>
+          <p class="journal-source">Child development</p>
+          <p>區分了 mobilizing、dominant、demobilising 三種干擾父母衝突時的 distress reactivity 模式，每種模式關聯不同的心理結果，提供了精細化的發展路徑圖。</p>
+          <div class="card-footer">
+            <span class="tag">親子衝突</span><span class="tag">干擾模式</span><span class="tag">焦慮</span><span class="tag">外顯行為</span><span class="tag">發展心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219059/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏳️‍🌈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Mental Health Symptom Trajectories Among Transgender and Nonbinary Youth.</h3>
+          <p class="journal-source">JAMA pediatrics</p>
+          <p>透過 Bayesian growth mixture modeling，識別出焦慮與憂鬱三種軌跡（如：中度遷減），並發現家庭支持等韌性因子與軌跡歸屬相關，對這類青少年的心理健康追蹤提供了新視角。</p>
+          <div class="card-footer">
+            <span class="tag"> transgender</span><span class="tag">非二元性別</span><span class="tag">焦慮軌跡</span><span class="tag">Bayesian 分析</span><span class="tag">心理健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43222227/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩹</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Digital psychological interventions for pain management in adolescent spinal fusion: a factorial randomized clinical trial.</h3>
+          <p class="journal-source">Pain</p>
+          <p>數位CBT 相比單純教育在 3 及 6 月後顯著改善疼痛干擾，但對疼嚴重度無顯著影響，低 CPSP 率下仍顯示出潛在的長期負擔減少效益。</p>
+          <div class="card-footer">
+            <span class="tag">數位介入</span><span class="tag">CBT</span><span class="tag">疼痛管理</span><span class="tag">脊柱融合術</span><span class="tag"> randomised trial</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211021/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Associations between adherence to the 24-h movement guidelines and probable attention-deficit/hyperactivity disorder among Spanish university students: The UNILIFE-M study.</h3>
+          <p class="journal-source">Acta psychologica</p>
+          <p>達成兩項或全部三項 24 小時運動指導與 ADHD 可能性顯著降低，單一指導無顯著效果，睡眠與體育活動組合最為關鍵。</p>
+          <div class="card-footer">
+            <span class="tag">24 小時運動指導</span><span class="tag">ADHD</span><span class="tag">大學生</span><span class="tag">生活方式</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211557/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>The interplay of math-related emotional experiences and metacognitive strategies in arithmetic problem-solving: A review of current evidence.</h3>
+          <p class="journal-source">Acta psychologica</p>
+          <p>數學焦慮與負面情緒普遍關聯較差算數表現，正面情緒則促進參與度與策略選擇，但情緒與元認知之間的直接關聯證據仍有限。</p>
+          <div class="card-footer">
+            <span class="tag">數學焦慮</span><span class="tag">元認知</span><span class="tag">系統評論</span><span class="tag">情緒</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43216281/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Prevalence and associated factors of mental disorders among caregivers of children and adolescents with Noma in Nigeria: A two-phased cross-sectional study.</h3>
+          <p class="journal-source">PLOS mental health</p>
+          <p>40% 照護者患有精神病，37% 經憂鬱，28.6% 自殺傾向，22.9% 廣泛性焦慮，照護負擔與年齡是憂鬱的主要預測因子，揭示了在資源受限環境下照護者的極高心理健康需求。</p>
+          <div class="card-footer">
+            <span class="tag">照護者</span><span class="tag">焦慮</span><span class="tag">憂鬱</span><span class="tag">流行病學</span><span class="tag">資源有限</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43210759/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">社會焦慮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">廣泛性焦慮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">恐慌症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">分離焦慮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">特定畏懼症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">選擇性緘默症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">學校拒絕</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">CBT</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">暴露治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">SSRI</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">親職介入</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">學校介入</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">數位介入</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:83%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生理指標</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">長期追蹤</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">流行病學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">篩檢工具</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">同儕關係</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">霸凌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社交媒體</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">家庭因素</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">創傷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">健康不平等</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">實施科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">正念</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">接納承諾療法</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">測量工具</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">青少年焦慮</span><span class="keyword">CBT</span><span class="keyword">數位介入</span><span class="keyword">實踐科學</span><span class="keyword">跨文化驗證</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank" rel="noopener">
+        <span class="clinic-icon">🏥</span>
+        <div>
+          <div class="clinic-name">李政洋身心診所首頁</div>
+          <div class="clinic-desc">專業身心科門診服務</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank" rel="noopener">
+        <span class="clinic-icon">📬</span>
+        <div>
+          <div class="clinic-name">訂閱電子報</div>
+          <div class="clinic-desc">定期收到最新心理健康資訊</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank" rel="noopener">
+        <span class="clinic-icon">☕</span>
+        <div>
+          <div class="clinic-name">Buy Me a Coffee</div>
+          <div class="clinic-desc">支持我們持續提供優質內容</div>
+        </div>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/adolescent-anxiety-disoder">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
